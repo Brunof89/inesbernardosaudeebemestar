@@ -4,9 +4,9 @@
   --paper-light: #fcfbf8;
   --ink: #25372f;
   --ink-soft: #58655c;
-  --green: #477251;
-  --green-deep: #314d3e;
-  --green-pale: #e6eade;
+  --green: rgba(174, 187, 161, 1);
+  --green-deep: rgba(174, 187, 161, 1);
+  --green-pale: rgba(174, 187, 161, 0.12);
   --coral: #cb7657;
   --rule: #e4e3d9;
   --sans: 'DM Sans', 'Manrope', sans-serif;
@@ -45,7 +45,7 @@ h1, h2, p { margin-top: 0; }
 .hero-description { max-width: 363px; margin-bottom: 23px; color: var(--ink-soft); font-size: 13px; line-height: 1.9; }
 .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .button-primary { min-height: 47px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 15px; border: 1px solid var(--green-deep); background: var(--green-deep); color: white; font-size: 11px; cursor: pointer; transition: background .2s, transform .2s; }
-.button-primary:hover { background: #456b51; transform: translateY(-1px); }
+.button-primary:hover { background: rgba(174, 187, 161, 1); transform: translateY(-1px); }
 .button-primary > span { font-size: 15px; }
 .text-link { border-bottom: 1px solid #aab4a8; padding-bottom: 3px; }
 .hero-footnote { display: flex; gap: 11px; align-items: center; margin-top: 36px; color: var(--ink-soft); font-size: 10px; line-height: 1.7; }
@@ -157,8 +157,8 @@ h1, h2, p { margin-top: 0; }
 .closing .eyebrow-line { background: #d39874; }
 .closing h2 { margin-bottom: 21px; font-size: 39px; }
 .closing h2 em { color: #d9c6a9; }
-.closing-button { min-height: 42px; padding: 0 17px; display: flex; align-items: center; gap: 25px; border: 1px solid #899a87; background: transparent; color: white; font-size: 10px; cursor: pointer; transition: background .2s; }
-.closing-button:hover { background: #446450; }
+.closing-button { min-height: 42px; padding: 0 17px; display: flex; align-items: center; gap: 25px; border: 1px solid rgba(174, 187, 161, 1); background: transparent; color: white; font-size: 10px; cursor: pointer; transition: background .2s; }
+.closing-button:hover { background: rgba(174, 187, 161, 0.25); }
 .closing-small { margin-top: 9px; color: #bfccbd; font-size: 9px; }
 .site-footer { width: min(1320px, calc(100% - 112px)); min-height: 92px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
 .footer-brand .brand-mark { font-size: 28px; }
