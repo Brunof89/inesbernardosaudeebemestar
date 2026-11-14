@@ -1,6 +1,8 @@
 # Inês Bernardo · Website profissional
 
-Website de apresentação, em português de Portugal, para Inês Bernardo, acupunturista e médica de Medicina Tradicional Chinesa. Inclui um assistente virtual integrado no website, com respostas informativas de recurso e integração opcional com a API da OpenAI.
+Website profissional, em português de Portugal, para Inês Bernardo, especialista em Medicina Tradicional Chinesa e Naturopatia. A biografia, os serviços, a preparação para consultas, os contactos e a informação publicada sobre as aulas de yoga foram recolhidos do [website profissional original](https://www.inesbernardosaudeebemestar.com/). Inclui um assistente informativo, com respostas de recurso e integração opcional com a API da OpenAI.
+
+O site original declara prática clínica desde 2009 e cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia. Apresenta acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. Contactos publicados: WhatsApp +351 916 830 954 e `geral@inesbernardosaudeebemestar.com`.
 
 ## Executar
 
@@ -10,7 +12,7 @@ Requer Node.js 18 ou mais recente. Não são necessárias dependências.
 npm start
 ```
 
-Visita [http://localhost:3000](http://localhost:3000). Para escolher outra porta, define `PORT` antes de iniciar o servidor.
+Visita [http://localhost:3000](http://localhost:3000). Se essa porta estiver ocupada, inicia o servidor com `PORT=3001 npm start`. Para escolher outra porta, define `PORT` no ambiente.
 
 ## Configurar o assistente de IA
 
@@ -20,8 +22,9 @@ Por exemplo, inicia o servidor com as variáveis definidas no ambiente de execu�
 
 ## Antes de publicar
 
-- Confirma o nome e o título profissional que devem aparecer publicamente.
-- Substitui as fotografias de exemplo por fotografias autorizadas da Inês e do consultório.
-- Adiciona os contactos, a localização, os horários e os preços oficiais quando forem confirmados.
+- Confirma a autorização para reutilizar `assets/ines-bernardo.jpg`, o retrato publicado no website original, antes de publicar. Substitui `assets/consultation.jpg` por uma fotografia autorizada do espaço de tratamento da Inês, quando disponível.
+- Confirma diretamente os preços, disponibilidade e morada exata de consultas. O site original indica o espaço Joana Sanches Saúde, em Lisboa, e atendimento exclusivamente por marcação.
+- Confirma com o Espaço Seed se o horário de yoga publicado (quarta-feira, das 8h às 9h15) continua atual.
+- O formulário de primeira consulta do site original redireciona atualmente para o início de sessão Google. Confirma um formulário público antes de voltar a ligá-lo.
 - Configura a chave da API apenas no servidor e define os avisos de privacidade e tratamento de dados aplicáveis ao serviço escolhido.
 - Publica sobre HTTPS e revê as indicações de emergência adequadas ao público e à localização da clínica.

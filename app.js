@@ -78,17 +78,29 @@ function guidedReply(question) {
   if (/substitu|medica[cç][aã]o|medicamento|parar.*tratamento/.test(normalized)) {
     return 'Não. A acupuntura e a Medicina Tradicional Chinesa não substituem o teu médico, um diagnóstico, medicação prescrita ou outro tratamento convencional. Não alteres a medicação sem conversar com o profissional que te acompanha.';
   }
+  if (/yoga|aula|quarta|seed/.test(normalized)) {
+    return 'A página anuncia aulas de Hatha Vinyasa Yoga às quartas-feiras, das 8h às 9h15, no Espaço Seed, em Linda-a-Velha. Como o horário publicado pode mudar, confirma a disponibilidade e a morada atualizadas com a Inês ou diretamente com o Espaço Seed.';
+  }
+  if (/forma[cç][aã]o|c[eé]dula|qualifica|experi[eê]ncia|percurso|quem [eé]|desde quando/.test(normalized)) {
+    return 'A Inês pratica clinicamente desde 2009. Concluiu uma formação de quatro anos em Naturopatia em 2011 e uma formação de cinco anos em Medicina Tradicional Chinesa em 2012. O website declara cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia.';
+  }
+  if (/pagamento|reagend|cancel|anteced[eê]ncia/.test(normalized)) {
+    return 'O website informa que o pagamento da sessão é feito no momento da marcação e pede pelo menos 24 horas de antecedência para reagendar. Confirma a política diretamente com a Inês ao marcar pelo WhatsApp +351 916 830 954.';
+  }
   if (/primeir|consulta|sess[aã]o|avalia[cç][aã]o/.test(normalized)) {
-    return 'A primeira consulta pode começar por uma conversa sobre o teu contexto, o que te traz aqui e o que gostarias de esclarecer. A Inês pode depois conversar contigo sobre uma abordagem adequada ao teu caso. Preços, horários e marcações ainda não estão publicados neste website.';
+    return 'Na primeira consulta, a Inês conversa contigo sobre a tua história de saúde, os teus hábitos e o teu estilo de vida para conhecer as tuas necessidades. Se forem relevantes, podes levar exames recentes, a lista da medicação e dos suplementos e notas sobre o que queres partilhar. A abordagem é individual, pensada para ti e para o teu contexto. Marca pelo WhatsApp +351 916 830 954 ou pelo email geral@inesbernardosaudeebemestar.com. Evita partilhar informação pessoal ou clínica neste chat.';
   }
   if (/agulh|d[oó]i|segur|efeito|risco/.test(normalized)) {
     return 'Perguntas importantes para conversar diretamente com a Inês, que poderá avaliar o teu contexto e explicar-te a abordagem. Se tens receio das agulhas, vale a pena referi-lo antes de qualquer decisão. A adequação e eventuais riscos dependem de cada pessoa; não consigo avaliar isso por chat.';
   }
-  if (/acupuntur|medicina chines|medicina tradicional|ventosa|fitoter/.test(normalized)) {
-    return 'A acupuntura e a Medicina Tradicional Chinesa são abordagens que podem ser exploradas em consulta, de forma individual. O que faz sentido depende do teu caso e deve ser conversado diretamente com a Inês; este assistente não pode avaliar sintomas nem recomendar tratamentos.';
+  if (/acupuntur|medicina chines|medicina tradicional|ventosa|fitoter|moxab|tu[ií].?na|naturop|dietoter|servi[cç]o|terapia/.test(normalized)) {
+    return 'O website apresenta acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. A relevância de qualquer abordagem é conversada individualmente com a Inês. Este assistente não avalia sintomas nem recomenda tratamentos.';
   }
   if (/marca|contact|pre[cç]o|valor|morada|localiza|hor[aá]rio|onde/.test(normalized)) {
-    return 'Os detalhes de marcação, contacto, localização e preços ainda não foram adicionados a este website. Não quero inventar essa informação. Consulta esta página novamente quando os canais oficiais da Inês forem publicados.';
+    if (/yoga|aula|seed/.test(normalized)) {
+      return 'A página anuncia aulas de Hatha Vinyasa Yoga às quartas-feiras, das 8h às 9h15, no Espaço Seed, em Linda-a-Velha. Como o horário pode mudar, confirma a disponibilidade e a morada atualizadas com a Inês ou diretamente com o Espaço Seed.';
+    }
+    return 'Para marcações e disponibilidade, contacta a Inês pelo WhatsApp +351 916 830 954 ou pelo email geral@inesbernardosaudeebemestar.com. As consultas decorrem exclusivamente por marcação no espaço Joana Sanches Saúde, em Lisboa. O pagamento é feito no momento da marcação e, para reagendamentos, pede-se 24 horas de antecedência. Confirma a morada exata e os detalhes diretamente com a Inês.';
   }
   return 'Posso dar informação geral sobre como funciona uma consulta, acupuntura e Medicina Tradicional Chinesa. Não consigo diagnosticar, avaliar sintomas ou indicar tratamentos. Para perceber se uma abordagem é adequada para ti, conversa diretamente com a Inês e mantém informado o profissional de saúde que te acompanha.';
 }

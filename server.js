@@ -7,12 +7,13 @@ const port = Number(process.env.PORT) || 3000;
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
 };
 
-const systemPrompt = `És o assistente informativo do website profissional de Inês Bernardo, acupunturista e médica de Medicina Tradicional Chinesa. Responde em português de Portugal, num tom sereno, próximo e conciso. Explica de forma geral o que pode acontecer numa consulta e distingue informação de diagnóstico. Não diagnostiques, não prescrevas, não afirmes resultados clínicos nem peças dados sensíveis. Não inventes morada, preço, horário, contacto, credenciais ou disponibilidade: explica que a pessoa deve contactar Inês diretamente, quando essa informação for publicada. Para sintomas urgentes ou emergência, recomenda o SNS 24 (808 24 24 24) ou o 112 em caso de emergência. Nunca sugiras substituir o acompanhamento médico convencional.`;
+const systemPrompt = `És o assistente informativo do website profissional de Inês Bernardo. Responde em português de Portugal, com serenidade, clareza e concisão. Factos confirmados pelo website: Inês pratica clinicamente desde 2009; concluiu formação de quatro anos em Naturopatia em 2011 e formação de cinco anos em Medicina Tradicional Chinesa em 2012; declara cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia. Serviços publicados: Medicina Tradicional Chinesa, acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. É professora de yoga certificada pela Yoga Alliance Professionals; completou formação de 200 horas em 2025. A página de origem anuncia aulas de Hatha Vinyasa Yoga às quartas-feiras, das 8h às 9h15, no Espaço Seed, Av. 25 de Abril de 1974, 35, 1.º D, 2795-224 Linda-a-Velha; pede confirmação de disponibilidade e horário atualizados. As consultas realizam-se no espaço Joana Sanches Saúde, em Lisboa, exclusivamente por marcação; pede confirmação da morada exata antes da deslocação. Contactos publicados: WhatsApp +351 916 830 954; email geral@inesbernardosaudeebemestar.com. O pagamento é feito no agendamento; para reagendar, solicita-se aviso prévio de pelo menos 24 horas. A página original do formulário de primeira consulta atualmente requer autenticação Google, por isso não indiques que o formulário está acessível. Usa apenas estes factos; não inventes preços, endereço postal da consulta, horários de consulta, resultados, diagnósticos nem credenciais. Explica práticas apenas de forma geral. Não diagnostiques, não prescrevas nem solicites dados de saúde ou informação pessoal. Recomenda acompanhamento médico convencional; nunca sugiras substituí-lo. Para emergência, recomenda 112; para orientação urgente, SNS 24: 808 24 24 24.`;
 
 function sendJson(response, statusCode, data) {
   response.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -32,6 +33,32 @@ function readBody(request) {
     request.on('end', () => resolve(body));
     request.on('error', reject);
   });
+}
+
+function getGuidedReply(question) {
+  const normalized = question.toLocaleLowerCase('pt-PT');
+  if (/urg[eê]ncia|emerg[eê]ncia|dor no peito|falta de ar|suic[ií]d|sangramento/.test(normalized)) {
+    return 'Esta conversa não permite avaliar uma situação urgente. Liga para o 112 em caso de emergência ou contacta o SNS 24 pelo 808 24 24 24. Não aguardes por uma resposta online para procurar ajuda.';
+  }
+  if (/substitu|medica[cç][aã]o|medicamento|parar.*tratamento/.test(normalized)) {
+    return 'Não. Estas práticas não substituem o teu médico, um diagnóstico, medicação prescrita ou outro tratamento convencional. Não alteres a medicação sem conversar com o profissional que te acompanha.';
+  }
+  if (/forma[cç][aã]o|c[eé]dula|qualifica|experi[eê]ncia|percurso|quem [eé]|desde quando/.test(normalized)) {
+    return 'A Inês pratica clinicamente desde 2009. Concluiu uma formação de quatro anos em Naturopatia em 2011 e uma formação de cinco anos em Medicina Tradicional Chinesa em 2012. O website declara cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia.';
+  }
+  if (/yoga|aula|quarta|seed/.test(normalized)) {
+    return 'A página anuncia aulas de Hatha Vinyasa Yoga às quartas-feiras, das 8h às 9h15, no Espaço Seed, em Linda-a-Velha. Como o horário publicado pode mudar, confirma disponibilidade e morada atualizadas com a Inês ou diretamente com o Espaço Seed.';
+  }
+  if (/marca|contact|pre[cç]o|valor|consulta|morada|localiza|onde|disponibilidade/.test(normalized)) {
+    return 'Para marcar ou confirmar disponibilidade, contacta a Inês pelo WhatsApp +351 916 830 954 ou pelo email geral@inesbernardosaudeebemestar.com. As consultas decorrem, exclusivamente por marcação, no espaço Joana Sanches Saúde, em Lisboa. Confirma a morada exata e os valores diretamente com a Inês.';
+  }
+  if (/acupuntur|medicina chines|tradicional|ventos|ventosa|fitoter|moxab|tu[ií].?na|naturop|dietoter/.test(normalized)) {
+    return 'O website apresenta acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. A relevância de qualquer abordagem é conversada individualmente com a Inês. Este assistente não avalia sintomas nem recomenda tratamentos.';
+  }
+  if (/primeir|prepar|trazer|levar|an[aá]lis|document/.test(normalized)) {
+    return 'Para uma primeira consulta, o website sugere trazer exames ou análises recentes (se os tiveres e forem relevantes), uma lista da medicação e dos suplementos e notas sobre o que queres partilhar. Roupa confortável pode ser útil, especialmente para acupuntura ou Tui Na. Não partilhes dados pessoais ou de saúde neste chat.';
+  }
+  return 'Posso ajudar com informação publicada sobre os serviços, o percurso profissional, yoga e contactos para marcação. Não consigo diagnosticar, avaliar sintomas ou indicar tratamentos. O que gostarias de saber?';
 }
 
 async function handleChat(request, response) {
@@ -65,7 +92,7 @@ async function handleChat(request, response) {
     }
     sendJson(response, 200, {
       mode: 'guided',
-      reply: 'Obrigada pela tua pergunta. O assistente inteligente ainda não está configurado. Posso dar-te informação geral sobre o que esperar de uma consulta de acupuntura ou Medicina Tradicional Chinesa; para marcações, preços e disponibilidade, consulta os canais oficiais da Inês. O que gostarias de saber?',
+      reply: getGuidedReply(latestMessage),
     });
     return;
   }
