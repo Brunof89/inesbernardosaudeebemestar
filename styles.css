@@ -20,7 +20,7 @@ button { color: inherit; }
 a { color: inherit; text-decoration: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.site-header { width: min(1320px, calc(100% - 112px)); height: 83px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); position: relative; z-index: 3; }
+.site-header { width: min(1320px, calc(100% - 112px)); height: 83px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 9; background: var(--paper); }
 .brand { display: inline-flex; gap: 11px; align-items: center; flex-shrink: 0; }
 .brand-mark { color: var(--green); font-family: var(--display); font-size: 34px; line-height: 1; font-weight: 600; }
 .brand-copy { display: grid; gap: 4px; }
