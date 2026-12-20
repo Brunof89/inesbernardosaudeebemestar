@@ -2,7 +2,7 @@
 
 Website profissional, em português de Portugal, para Inês Bernardo, especialista em Medicina Tradicional Chinesa e Naturopatia. A biografia, os serviços, a preparação para consultas, os contactos e a informação publicada sobre as aulas de yoga foram recolhidos do [website profissional original](https://www.inesbernardosaudeebemestar.com/). Inclui um assistente informativo, com respostas de recurso e integração opcional com a API da OpenAI.
 
-O site original declara prática clínica desde 2009 e cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia. Apresenta acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. Contactos publicados: WhatsApp +351 916 830 954 e `geral@inesbernardosaudeebemestar.com`.
+O site original declara prática clínica desde 2009 e cédulas profissionais de Medicina Chinesa, Acupuntura e Naturopatia. Apresenta acupuntura, fitoterapia chinesa, moxabustão, ventosaterapia, massagem Tui Na, dietoterapia e Naturopatia. Contactos publicados: WhatsApp +351 916 830 954 e `inesbernardosaudeebemestar@gmail.com`.
 
 ## Executar
 
